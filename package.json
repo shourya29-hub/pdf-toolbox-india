@@ -1,0 +1,15 @@
+{
+  "name": "pdf-toolbox-india",
+  "version": "0.1.0",
+  "description": "Private, local-browser PDF merging, extraction, cropping and print layout",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test"
+  },
+  "engines": {"node": ">=18"},
+  "license": "MIT",
+  "dependencies": {"pdf-lib": "1.17.1"}
+}

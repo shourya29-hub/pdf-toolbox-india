@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Local browser PDF workshop for study and print">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PDF Toolbox India · Local PDF workshop</title><link rel="stylesheet" href="styles.css">
+<script src="vendor/pdf-lib.min.js" defer></script><script type="module" src="src/app.mjs"></script>
+</head><body>
+<header><a class="brand" href="./">PDF<span> Toolbox</span><small> INDIA</small></a><span class="privacy">● Local-only processing</span></header>
+<main>
+<section class="hero"><p class="eyebrow">YOUR FILES. YOUR DEVICE.</p><h1>A little less paperwork.</h1><p>Merge notes, pick pages from a project, trim margins or get a document ready for A4 printing. Your PDFs stay in this browser.</p></section>
+<section class="panel" aria-labelledby="tools-title">
+<h2 id="tools-title">1. Choose a tool</h2>
+<div class="tools" id="tools">
+<button type="button" data-mode="merge" aria-pressed="true"><b>Merge</b><span>Combine PDFs in file order</span></button>
+<button type="button" data-mode="extract" aria-pressed="false"><b>Extract / split</b><span>Save a selected range</span></button>
+<button type="button" data-mode="crop" aria-pressed="false"><b>Crop</b><span>Adjust visible margins</span></button>
+<button type="button" data-mode="print" aria-pressed="false"><b>Print layout</b><span>Centre on A4 or Letter</span></button>
+</div>
+<h2>2. Add your PDF<span id="plural">s</span></h2>
+<label class="upload" for="files"><strong id="upload-label">Choose two or more PDF files</strong><span>Local files only · up to 50 MiB total</span></label>
+<input id="files" type="file" accept=".pdf,application/pdf" multiple>
+<ol id="file-list" aria-label="Selected documents"></ol>
+<div id="options">
+<div id="range-option" hidden><label for="range">Pages <small>Leave empty for all. Example: 1, 3–5 (use hyphen for ranges)</small></label><input id="range" placeholder="1,3-5"></div>
+<div id="crop-option" hidden><p class="hint">Crop distances in millimetres, relative to the current visible edges. Cropping is not secure redaction.</p><div class="grid">
+<label>Top <input id="top" type="number" value="0" min="0" step="0.5"></label><label>Right <input id="right" type="number" value="0" min="0" step="0.5"></label><label>Bottom <input id="bottom" type="number" value="0" min="0" step="0.5"></label><label>Left <input id="left" type="number" value="0" min="0" step="0.5"></label></div></div>
+<div id="print-option" hidden><div class="grid"><label>Paper size <select id="paper"><option value="a4">A4</option><option value="letter">US Letter</option></select></label><label>Orientation <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label><label>Margin (mm) <input id="margin" type="number" min="0" max="100" value="10" step="0.5"></label></div></div>
+</div>
+<button id="run" type="button" class="primary" disabled>Merge PDFs</button><p class="status" id="status" role="status" aria-live="polite"></p>
+<a id="download" class="download" hidden>Download PDF</a>
+</section><section class="info"><h2>Good to know</h2><p>Files are processed in memory. No uploads, accounts, analytics, remote APIs or tracking. Crop changes only what a viewer displays; it does not permanently remove content. Password-protected files and crop/print of rotated pages are not supported.</p><p>Print layout creates new pages and may discard forms, links, bookmarks and signatures.</p></section>
+</main><footer>PDF Toolbox India · Open-source local-first project · v0.1.0</footer></body></html>
